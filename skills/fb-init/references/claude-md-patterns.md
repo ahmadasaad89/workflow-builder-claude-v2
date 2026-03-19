@@ -1,0 +1,107 @@
+# CLAUDE.md Generation Patterns
+
+Reference for generating CLAUDE.md files that wire agents into a coherent project workflow.
+
+## Purpose
+
+The CLAUDE.md is the central instruction file that:
+- Provides project context to all agents
+- Maps agents to their roles in the compound loop
+- Defines project conventions and patterns
+- Is read by Claude at the start of every session
+
+## Structure
+
+```markdown
+# [Project Name]
+
+[One paragraph project description]
+
+## Project Context
+
+- **Domain:** [Domain description]
+- **Stack:** [Technical stack]
+- **Target Users:** [Who uses this]
+
+## Agent Roster
+
+| Agent | Role | When to Consult |
+|-------|------|-----------------|
+| [Name] | [Category: description] | [When this agent should be involved] |
+
+## Workflow
+
+### Plan Phase
+[Which agents participate and what each contributes to planning]
+
+### Work Phase
+[Which agents participate and what each does during implementation]
+
+### Review Phase
+[Which agents review and what each checks for]
+
+### Compound Phase
+[How learnings are captured and instructions updated]
+
+## Commands
+
+- `/project-plan [feature]` — [What it does]
+- `/project-work [plan]` — [What it does]
+- `/project-review [PR]` — [What it does]
+- `/project-compound` — [What it does]
+
+## Conventions
+
+[Project-specific conventions based on domain and stack]
+
+## Patterns
+
+[Documented patterns to follow, updated over time]
+```
+
+## Writing Guidelines
+
+### Project Context Section
+- Be specific about the domain — "Czech linguistics and language pedagogy" not "education"
+- List the actual stack with versions if known
+- Describe target users with enough context for agents to make good decisions
+
+### Agent Roster Table
+- List every agent with a one-line description
+- "When to Consult" column helps Claude know when to involve each agent
+- Use role names consistently throughout the document
+
+### Workflow Section
+- Every agent must appear in at least one phase
+- Specify what each agent contributes (not just that they participate)
+- Plan phase: usually domain expert + PM lead
+- Work phase: developer lead, domain expert consulted
+- Review phase: QA + domain expert + specialized reviewers
+- Compound phase: PO or equivalent captures learnings
+
+### Conventions Section
+- Derive from the technical stack (e.g., Rails conventions for Rails projects)
+- Include naming conventions, file organization, testing approach
+- Keep it practical — things agents need to know to write good code
+
+### Patterns Section
+- Start empty or with basic patterns
+- This section grows over time through the compound step
+- Format: pattern name, when to use, example
+
+## Appending to Existing CLAUDE.md
+
+When adding to a project that already has a CLAUDE.md:
+
+```markdown
+[Existing CLAUDE.md content unchanged]
+
+## Flow Builder: [Project Name]
+
+[All the sections above, nested under this header]
+```
+
+Rules:
+- Never modify existing content
+- Use a clear section header with the project name
+- If a Flow Builder section already exists, ask before updating
