@@ -1,0 +1,9 @@
+{
+  "name": "flow-builder",
+  "version": "0.1.0",
+  "description": "Generate project-specific AI workflows with specialized agents. Interactive brainstorm discovers what agents your project needs, then generates a complete compound engineering flow.",
+  "author": {
+    "name": "Ahmed Hasaad"
+  },
+  "license": "MIT"
+}

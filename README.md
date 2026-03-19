@@ -1,0 +1,61 @@
+# Flow Builder
+
+A Claude Code plugin that generates project-specific AI workflows with specialized agents.
+
+## What It Does
+
+Describe your project, and Flow Builder creates a complete compound engineering flow tailored to it — with domain experts, process agents, and everything wired into a plan-work-review-compound loop.
+
+## Quick Start
+
+```bash
+# Install the plugin
+claude /plugin install /path/to/workflow-builder-claude
+
+# Create a new project flow
+/fb:init Build a Czech language learning app
+
+# Add an agent to an existing flow
+/fb:add-agent Add a database expert for schema design
+```
+
+## How It Works
+
+1. **Interactive brainstorm** — The flow architect asks about your project: domain, goals, stack, constraints
+2. **Agent roster** — Proposes which agents your project needs (domain experts + process roles)
+3. **Choose output format** — Standalone plugin (reusable) or in-project (`.claude/` directory)
+4. **Generate everything** — Agent files, skills, CLAUDE.md, folder structure
+5. **Ready to use** — Your custom flow is immediately usable
+
+## Example
+
+For a "Czech language learning app", Flow Builder might generate:
+
+| Agent | Role |
+|-------|------|
+| Czech Language Expert | Domain knowledge, translations, grammar rules |
+| Project Manager | Planning, task breakdown, prioritization |
+| UX Designer | Interaction design, user flows, accessibility |
+| Developer | Implementation, code patterns, testing |
+| QA Engineer | Test strategies, edge cases, quality gates |
+| Product Owner | Evaluation, lessons learned, instruction updates |
+
+## Components
+
+| Type | Count | Description |
+|------|-------|-------------|
+| Agents | 2 | flow-architect, agent-generator |
+| Skills | 3 | fb:init, fb:add-agent, fb-scaffold |
+| Templates | 4 | plugin-json, agent, skill, claude-md |
+
+## Output Formats
+
+**Standalone plugin** — A complete plugin directory with `.claude-plugin/plugin.json`, installable anywhere.
+
+**In-project** — Files placed directly in your project's `.claude/` directory and CLAUDE.md.
+
+## Roadmap
+
+- **Phase 1** (current): Core scaffold, agents, and commands
+- **Phase 2**: Evaluation pipeline (agent reviewer, dry-run testing, approval workflow)
+- **Phase 3**: Self-improvement loop (auto-evaluation, instruction updates, lessons learned)
