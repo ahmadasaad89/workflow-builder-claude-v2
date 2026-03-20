@@ -39,9 +39,12 @@ This project follows a plan-work-review-compound loop with specialized agents at
 - {{REVIEW_AGENT_2}} checks {{REVIEW_CONTRIBUTION_2}}
 
 ### Compound Phase
-{{COMPOUND_PHASE_AGENTS}} capture learnings:
+{{COMPOUND_PHASE_AGENTS}} capture learnings and improve the flow:
 - {{COMPOUND_AGENT_1}} evaluates {{COMPOUND_CONTRIBUTION_1}}
-- Document patterns in docs/solutions/
+- The Flow Evaluator assesses what worked and what didn't in the cycle
+- The Lessons Documenter captures useful patterns in docs/solutions/
+- The Instruction Updater applies approved improvements to agent files
+- Run `/project-compound` after each plan-work-review cycle
 
 ## Commands
 

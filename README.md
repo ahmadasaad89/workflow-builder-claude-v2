@@ -44,9 +44,9 @@ For a "Czech language learning app", Flow Builder might generate:
 
 | Type | Count | Description |
 |------|-------|-------------|
-| Agents | 4 | flow-architect, agent-generator, agent-reviewer, dry-run-simulator |
-| Skills | 6 | fb:init, fb:add-agent, fb-scaffold, fb:review-agent, fb:test-agent, fb:approve |
-| Templates | 5 | plugin-json, agent, skill, claude-md, evaluation-report |
+| Agents | 7 | flow-architect, agent-generator, agent-reviewer, dry-run-simulator, flow-evaluator, instruction-updater, lessons-documenter |
+| Skills | 8 | fb:init, fb:add-agent, fb-scaffold, fb:review-agent, fb:test-agent, fb:approve, fb:evaluate, fb:compound |
+| Templates | 6 | plugin-json, agent, skill, claude-md, evaluation-report, improvement-report |
 
 ## Evaluation Pipeline
 
@@ -62,8 +62,17 @@ Generated agents pass through a three-gate quality check before being committed:
 
 **In-project** — Files placed directly in your project's `.claude/` directory and CLAUDE.md.
 
+## Self-Improvement Loop
+
+After each plan-work-review cycle, the flow compounds its knowledge:
+
+1. **Evaluate** (`/fb:evaluate`) — Assesses agent performance, identifies recurring patterns, proposes improvements
+2. **Document** — Captures lessons learned in `docs/solutions/` for future reference
+3. **Update** — Applies approved changes to agent instructions, CLAUDE.md patterns, and conventions
+4. **Approve** — All changes require human approval before being applied
+
 ## Roadmap
 
 - **Phase 1** (complete): Core scaffold, agents, and commands
 - **Phase 2** (complete): Evaluation pipeline (agent reviewer, dry-run testing, approval workflow)
-- **Phase 3**: Self-improvement loop (auto-evaluation, instruction updates, lessons learned)
+- **Phase 3** (complete): Self-improvement loop (auto-evaluation, instruction updates, lessons learned)

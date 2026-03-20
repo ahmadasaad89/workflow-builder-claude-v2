@@ -1,7 +1,7 @@
 ---
 title: "feat: Flow Builder Phase 1 - Core Scaffold & Key Agents"
 type: feat
-status: active
+status: completed
 date: 2026-03-19
 origin: docs/brainstorms/2026-03-19-flow-builder-requirements.md
 ---

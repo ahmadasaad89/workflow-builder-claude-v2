@@ -8,7 +8,10 @@ agents/
     ├── flow-architect.md
     ├── agent-generator.md
     ├── agent-reviewer.md
-    └── dry-run-simulator.md
+    ├── dry-run-simulator.md
+    ├── flow-evaluator.md
+    ├── instruction-updater.md
+    └── lessons-documenter.md
 
 skills/
 ├── fb-init/         # Main flow creation orchestrator
@@ -16,7 +19,9 @@ skills/
 ├── fb-scaffold/     # Background knowledge for folder structures
 ├── fb-review-agent/ # Static quality analysis
 ├── fb-test-agent/   # Dry-run simulation testing
-└── fb-approve/      # Full evaluation pipeline
+├── fb-approve/      # Full evaluation pipeline
+├── fb-evaluate/     # On-demand performance evaluation
+└── fb-compound/     # Full compound loop (evaluate + document + update)
 
 templates/           # Shared templates for generated output
 ```

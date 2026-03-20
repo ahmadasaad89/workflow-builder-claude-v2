@@ -77,7 +77,7 @@ The CLAUDE.md is the central instruction file that:
 - Plan phase: usually domain expert + PM lead
 - Work phase: developer lead, domain expert consulted
 - Review phase: QA + domain expert + specialized reviewers
-- Compound phase: PO or equivalent captures learnings
+- Compound phase: PO or equivalent captures learnings; flow evaluator assesses performance, lessons documenter captures patterns in docs/solutions/, instruction updater applies approved improvements
 
 ### Conventions Section
 - Derive from the technical stack (e.g., Rails conventions for Rails projects)
@@ -86,8 +86,9 @@ The CLAUDE.md is the central instruction file that:
 
 ### Patterns Section
 - Start empty or with basic patterns
-- This section grows over time through the compound step
+- This section grows over time through the compound step (`/project-compound`)
 - Format: pattern name, when to use, example
+- The compound loop adds entries here when lessons are significant enough to affect daily workflow
 
 ## Appending to Existing CLAUDE.md
 
