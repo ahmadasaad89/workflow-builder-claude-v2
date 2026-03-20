@@ -46,7 +46,7 @@ Three-gate quality system before any agent is committed:
 2. **dry-run-simulator** (dynamic testing) — Generates domain-specific sample tasks, simulates the agent's response, evaluates against 5 criteria (format, requirements, terminology, scope, usefulness).
 3. **Human approval** — via AskUserQuestion with approve/reject/edit options.
 
-Skills: `/fb:review-agent`, `/fb:test-agent`, `/fb:approve`
+Skill: `/fb:check-agents` (consolidated from the original three separate commands)
 
 ### Phase 3: Self-Improvement Loop
 

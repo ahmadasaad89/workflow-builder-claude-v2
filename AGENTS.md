@@ -17,9 +17,7 @@ skills/
 ├── fb-init/         # Main flow creation orchestrator
 ├── fb-add-agent/    # Add agent to existing flow
 ├── fb-scaffold/     # Background knowledge for folder structures
-├── fb-review-agent/ # Static quality analysis
-├── fb-test-agent/   # Dry-run simulation testing
-└── fb-approve/      # Full evaluation pipeline
+└── fb-check-agents/ # Quality check: static review + dry-run + approval
 
 templates/           # Shared templates for generated output
 ```

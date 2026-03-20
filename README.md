@@ -45,16 +45,18 @@ For a "Czech language learning app", Flow Builder might generate:
 | Type | Count | Description |
 |------|-------|-------------|
 | Agents | 4 (+3 reference) | flow-architect, agent-generator, agent-reviewer, dry-run-simulator. Reference patterns: flow-evaluator, instruction-updater, lessons-documenter |
-| Skills | 6 | fb:init, fb:add-agent, fb-scaffold, fb:review-agent, fb:test-agent, fb:approve |
+| Skills | 4 | fb:init, fb:add-agent, fb-scaffold, fb:check-agents |
 | Templates | 6 | plugin-json, agent, skill, claude-md, evaluation-report, improvement-report |
 
-## Evaluation Pipeline
+## Quality Check
 
-Generated agents pass through a three-gate quality check before being committed:
+Generated agents pass through a quality check before being committed (`/fb:check-agents`):
 
-1. **Static review** (`/fb:review-agent`) — Checks format compliance, content quality, cross-agent consistency
-2. **Dry-run test** (`/fb:test-agent`) — Simulates agents with domain-specific tasks, evaluates output
-3. **Human approval** (`/fb:approve`) — Combines both gates with a final approve/reject decision
+1. **Static review** — Checks format compliance, content quality, cross-agent consistency
+2. **Dry-run test** — Simulates agents with domain-specific tasks, evaluates output
+3. **Human approval** — Results presented with approve/reject/fix options
+
+This runs automatically during `/fb:init` and `/fb:add-agent`, or standalone with `/fb:check-agents`.
 
 ## Output Formats
 
