@@ -35,15 +35,20 @@ Then ask for the target path:
 
 ### Step 2: Interactive Brainstorm
 
-Spawn the **flow-architect** agent to run the interactive discovery process.
+IMPORTANT: This step is a conversation, not a single generation. The brainstorm asks the user questions one at a time using AskUserQuestion and waits for each answer before proceeding.
 
-The flow architect will:
-1. Ask about the project domain, goals, target users, and stack
-2. Identify which domain expert and process agent roles are needed
-3. Propose an agent roster with responsibilities and interactions
-4. Define how agents collaborate in the plan-work-review-compound loop
+Run the brainstorm directly (do NOT spawn as a background subagent — this requires user interaction):
 
-Pass the project description from Step 0 as context to the flow architect.
+1. Ask about the project **domain** — one question with multiple choice options derived from the project description
+2. Wait for the answer. Then ask about the **primary goal** — options based on domain
+3. Wait for the answer. Then ask about **target users** — options based on domain + goal
+4. Wait for the answer. Then ask about **technical stack** — suggest appropriate stacks
+5. Wait for the answer. Then ask about **special needs** — domain-specific concerns (multiSelect)
+6. Wait for the answer. Then ask about **team size** — Lean/Standard/Comprehensive
+
+After all questions are answered, use the answers to design the agent roster following the flow-architect agent's instructions.
+
+Each question MUST use AskUserQuestion with 2-4 options. Do not batch questions. Do not skip ahead.
 
 ### Step 3: Review Roster
 
