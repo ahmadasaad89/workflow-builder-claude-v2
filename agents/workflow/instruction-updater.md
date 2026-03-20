@@ -1,8 +1,10 @@
 ---
 name: instruction-updater
-description: "Applies approved improvement proposals to agent instruction files, CLAUDE.md, and skill parameters. Use after the flow evaluator identifies changes and the user approves them."
+description: "Reference pattern for applying approved improvement proposals to agent instruction files, CLAUDE.md, and skill parameters. Used as a template when generating the /project-compound skill's update logic."
 model: inherit
 ---
+
+> **This is a reference pattern, not a runtime agent.** It documents how generated flows should apply approved changes to agent files. The Flow Builder uses this as a template when generating the `/project-compound` skill for each project. It is never invoked directly.
 
 <examples>
 <example>

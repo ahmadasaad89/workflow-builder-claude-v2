@@ -14,6 +14,7 @@ Given a project description, the Flow Builder:
 
 - `/fb:init [project description]` — Generate a new project-specific workflow from scratch
 - `/fb:add-agent [agent description]` — Add a new agent to an existing workflow
+- `/fb:check-agents [agent name or 'all']` — Run quality checks on generated agents (static review + dry-run + approval)
 
 ## Key Conventions
 

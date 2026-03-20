@@ -1,8 +1,10 @@
 ---
 name: flow-evaluator
-description: "Assesses completed work cycles in a generated flow to identify what worked, what didn't, and what agent instructions should be updated. Use after plan-work-review cycles to propose improvements based on evidence."
+description: "Reference pattern for assessing work cycles in generated flows — identifying what worked, what didn't, and what agent instructions should be updated. Used as a template when generating the /project-compound skill's evaluation logic."
 model: inherit
 ---
+
+> **This is a reference pattern, not a runtime agent.** It documents how generated flows should evaluate agent performance. The Flow Builder uses this as a template when generating the `/project-compound` skill for each project. It is never invoked directly.
 
 <examples>
 <example>

@@ -1,8 +1,10 @@
 ---
 name: lessons-documenter
-description: "Captures useful patterns and anti-patterns from work cycles into structured documentation in docs/solutions/. Use after evaluation to document lessons worth keeping for future reference."
+description: "Reference pattern for capturing useful patterns and anti-patterns from work cycles into structured documentation. Used as a template when generating the /project-compound skill's knowledge capture logic."
 model: inherit
 ---
+
+> **This is a reference pattern, not a runtime agent.** It documents how generated flows should capture lessons learned. The Flow Builder uses this as a template when generating the `/project-compound` skill for each project. It is never invoked directly.
 
 <examples>
 <example>
