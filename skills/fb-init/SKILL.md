@@ -103,6 +103,24 @@ The agent-generator writes each agent file to the appropriate location:
 - Standalone: `agents/{category}/{agent-name}.md`
 - In-project: `.claude/agents/{agent-name}.md`
 
+### Step 5.5: Evaluate Generated Agents
+
+Run the three-gate evaluation pipeline on all generated agents before proceeding.
+
+1. **Static review** — Run the agent-reviewer on all agents: check format compliance, content quality, cross-agent consistency, and best practices
+2. **Present P1/P2 issues** — If any critical (P1) or important (P2) issues found, use `AskUserQuestion`:
+   - header: `"Review"`
+   - question: `"Agent review found [N] issues. How to proceed?"`
+   - options: `Auto-fix and continue` / `Show details` / `Accept as-is`
+3. **Dry-run simulation** — For each agent, generate a domain-specific sample task, simulate the agent's response, and evaluate the output quality
+4. **Present results and approve** — Use `AskUserQuestion`:
+   - header: `"Approve"`
+   - question: `"[N] agents passed, [M] need work. Approve?"`
+   - options: `Approve all passing` / `Approve with fixes` / `Review individually` / `Reject`
+5. **Save evaluation reports** — Write results to `docs/evaluations/[agent-name]-eval.md`
+
+Only proceed to Step 6 after the user has approved the agents. No agent should be wired into the workflow without passing through this gate.
+
 ### Step 6: Generate CLAUDE.md
 
 Using the CLAUDE.md template patterns from [claude-md-patterns.md](./references/claude-md-patterns.md), generate a CLAUDE.md that:

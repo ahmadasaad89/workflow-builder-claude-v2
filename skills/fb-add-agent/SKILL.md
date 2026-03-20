@@ -66,6 +66,20 @@ The agent-generator writes the file to:
 - Standalone: `agents/{category}/{agent-name}.md`
 - In-project: `.claude/agents/{agent-name}.md`
 
+### Step 3.5: Evaluate New Agent
+
+Run the evaluation pipeline on the new agent before adding it to the flow.
+
+1. **Static review** — Run the agent-reviewer on the new agent, including cross-agent consistency checks against existing agents in the roster
+2. **Dry-run simulation** — Generate a domain-specific sample task and test the agent
+3. **Present results** — Use `AskUserQuestion`:
+   - header: `"Evaluate"`
+   - question: `"[agent-name]: Static=[STATUS], Dry-run=[STATUS]. Approve this agent?"`
+   - options: `Approve` / `Regenerate with fixes` / `Edit manually` / `Cancel`
+4. **Save evaluation report** — Write to `docs/evaluations/[agent-name]-eval.md`
+
+Only proceed to Step 4 after the user approves the new agent.
+
 ### Step 4: Update Roster
 
 Read the existing roster document and append the new agent entry:

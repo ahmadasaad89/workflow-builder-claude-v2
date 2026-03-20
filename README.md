@@ -44,9 +44,17 @@ For a "Czech language learning app", Flow Builder might generate:
 
 | Type | Count | Description |
 |------|-------|-------------|
-| Agents | 2 | flow-architect, agent-generator |
-| Skills | 3 | fb:init, fb:add-agent, fb-scaffold |
-| Templates | 4 | plugin-json, agent, skill, claude-md |
+| Agents | 4 | flow-architect, agent-generator, agent-reviewer, dry-run-simulator |
+| Skills | 6 | fb:init, fb:add-agent, fb-scaffold, fb:review-agent, fb:test-agent, fb:approve |
+| Templates | 5 | plugin-json, agent, skill, claude-md, evaluation-report |
+
+## Evaluation Pipeline
+
+Generated agents pass through a three-gate quality check before being committed:
+
+1. **Static review** (`/fb:review-agent`) — Checks format compliance, content quality, cross-agent consistency
+2. **Dry-run test** (`/fb:test-agent`) — Simulates agents with domain-specific tasks, evaluates output
+3. **Human approval** (`/fb:approve`) — Combines both gates with a final approve/reject decision
 
 ## Output Formats
 
@@ -56,6 +64,6 @@ For a "Czech language learning app", Flow Builder might generate:
 
 ## Roadmap
 
-- **Phase 1** (current): Core scaffold, agents, and commands
-- **Phase 2**: Evaluation pipeline (agent reviewer, dry-run testing, approval workflow)
+- **Phase 1** (complete): Core scaffold, agents, and commands
+- **Phase 2** (complete): Evaluation pipeline (agent reviewer, dry-run testing, approval workflow)
 - **Phase 3**: Self-improvement loop (auto-evaluation, instruction updates, lessons learned)

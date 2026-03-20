@@ -4,14 +4,21 @@
 
 ```
 agents/
-└── workflow/     # Workflow orchestration agents
+└── workflow/        # Workflow orchestration agents
+    ├── flow-architect.md
+    ├── agent-generator.md
+    ├── agent-reviewer.md
+    └── dry-run-simulator.md
 
 skills/
-├── fb-init/      # Main flow creation orchestrator
-├── fb-add-agent/ # Add agent to existing flow
-└── fb-scaffold/  # Background knowledge for folder structures
+├── fb-init/         # Main flow creation orchestrator
+├── fb-add-agent/    # Add agent to existing flow
+├── fb-scaffold/     # Background knowledge for folder structures
+├── fb-review-agent/ # Static quality analysis
+├── fb-test-agent/   # Dry-run simulation testing
+└── fb-approve/      # Full evaluation pipeline
 
-templates/        # Shared templates for generated output
+templates/           # Shared templates for generated output
 ```
 
 ## Naming Conventions
