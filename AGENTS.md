@@ -5,13 +5,13 @@
 ```
 agents/
 └── workflow/        # Workflow orchestration agents
-    ├── flow-architect.md
-    ├── agent-generator.md
-    ├── agent-reviewer.md
-    ├── dry-run-simulator.md
-    ├── flow-evaluator.md
-    ├── instruction-updater.md
-    └── lessons-documenter.md
+    ├── flow-architect.md       # Interactive brainstorm + roster
+    ├── agent-generator.md      # Writes agent instruction files
+    ├── agent-reviewer.md       # Static quality analysis
+    ├── dry-run-simulator.md    # Dynamic testing with sample tasks
+    ├── flow-evaluator.md       # Reference: agent performance assessment patterns
+    ├── instruction-updater.md  # Reference: instruction change patterns
+    └── lessons-documenter.md   # Reference: knowledge capture patterns
 
 skills/
 ├── fb-init/         # Main flow creation orchestrator
@@ -19,9 +19,7 @@ skills/
 ├── fb-scaffold/     # Background knowledge for folder structures
 ├── fb-review-agent/ # Static quality analysis
 ├── fb-test-agent/   # Dry-run simulation testing
-├── fb-approve/      # Full evaluation pipeline
-├── fb-evaluate/     # On-demand performance evaluation
-└── fb-compound/     # Full compound loop (evaluate + document + update)
+└── fb-approve/      # Full evaluation pipeline
 
 templates/           # Shared templates for generated output
 ```

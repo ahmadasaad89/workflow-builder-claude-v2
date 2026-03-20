@@ -141,13 +141,15 @@ Create four skills for the project's compound engineering loop:
 1. **project-plan** — Orchestrates the plan phase with the roster's planning agents
 2. **project-work** — Orchestrates the work phase with development agents
 3. **project-review** — Orchestrates the review phase with review agents
-4. **project-compound** — Orchestrates the compound phase for capturing learnings
+4. **project-compound** — Captures project knowledge AND improves agent instructions
 
 Each skill should:
 - Reference the project's specific agents by role name
 - Follow the skill template from [plugin-structure.md](./references/plugin-structure.md)
 - Include project-specific context and conventions
 - Use `disable-model-invocation: true` (they have side effects)
+
+**For project-compound specifically:** Follow the patterns in [compound-skill-patterns.md](./references/compound-skill-patterns.md). The generated compound skill must be self-contained — it does not depend on the Flow Builder plugin being installed. It handles two phases: (1) capture project domain knowledge (automatic), (2) evaluate and improve agent instructions (requires human approval via AskUserQuestion).
 
 ### Step 8: Save Roster & Summarize
 

@@ -41,9 +41,8 @@ This project follows a plan-work-review-compound loop with specialized agents at
 ### Compound Phase
 {{COMPOUND_PHASE_AGENTS}} capture learnings and improve the flow:
 - {{COMPOUND_AGENT_1}} evaluates {{COMPOUND_CONTRIBUTION_1}}
-- The Flow Evaluator assesses what worked and what didn't in the cycle
-- The Lessons Documenter captures useful patterns in docs/solutions/
-- The Instruction Updater applies approved improvements to agent files
+- Capture project domain patterns in CLAUDE.md Patterns section and docs/solutions/
+- Evaluate agent performance and propose instruction improvements (requires approval)
 - Run `/project-compound` after each plan-work-review cycle
 
 ## Commands

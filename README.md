@@ -44,8 +44,8 @@ For a "Czech language learning app", Flow Builder might generate:
 
 | Type | Count | Description |
 |------|-------|-------------|
-| Agents | 7 | flow-architect, agent-generator, agent-reviewer, dry-run-simulator, flow-evaluator, instruction-updater, lessons-documenter |
-| Skills | 8 | fb:init, fb:add-agent, fb-scaffold, fb:review-agent, fb:test-agent, fb:approve, fb:evaluate, fb:compound |
+| Agents | 4 (+3 reference) | flow-architect, agent-generator, agent-reviewer, dry-run-simulator. Reference patterns: flow-evaluator, instruction-updater, lessons-documenter |
+| Skills | 6 | fb:init, fb:add-agent, fb-scaffold, fb:review-agent, fb:test-agent, fb:approve |
 | Templates | 6 | plugin-json, agent, skill, claude-md, evaluation-report, improvement-report |
 
 ## Evaluation Pipeline
@@ -64,12 +64,12 @@ Generated agents pass through a three-gate quality check before being committed:
 
 ## Self-Improvement Loop
 
-After each plan-work-review cycle, the flow compounds its knowledge:
+Generated flows are **self-sustaining** — they don't need the Flow Builder plugin installed to improve. Each generated flow includes a `/project-compound` command that, after each plan-work-review cycle:
 
-1. **Evaluate** (`/fb:evaluate`) — Assesses agent performance, identifies recurring patterns, proposes improvements
-2. **Document** — Captures lessons learned in `docs/solutions/` for future reference
-3. **Update** — Applies approved changes to agent instructions, CLAUDE.md patterns, and conventions
-4. **Approve** — All changes require human approval before being applied
+1. **Captures project knowledge** — Domain patterns, coding conventions, architectural decisions added to CLAUDE.md and `docs/solutions/`
+2. **Evaluates agent performance** — Identifies recurring issues, filters signal from noise (3+ occurrences = act, 1 = note only)
+3. **Proposes agent improvements** — Specific changes to agent instructions with before/after diffs
+4. **Requires human approval** — All agent instruction changes go through an approval gate
 
 ## Roadmap
 

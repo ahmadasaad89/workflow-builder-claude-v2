@@ -72,8 +72,11 @@ All templates in `templates/` use `{{PLACEHOLDER}}` tokens with a Placeholder Gu
 ### Naming conventions
 Skills use `fb-` prefix in directories, `fb:` prefix in slash commands. Agent files use kebab-case. Template files use `.template.md` suffix.
 
+### Self-contained generated flows
+Generated flows are self-sustaining — they don't need the Flow Builder plugin installed to improve. The generated `/project-compound` skill handles both project knowledge capture and agent improvement in one command. The Flow Builder's role ends at generation time, like a compiler.
+
 ### Before/after tracking
-The instruction updater records section snapshots in improvement reports before applying edits. Git history provides the complete change trail. No special diff mechanism needed.
+The compound step records section snapshots in improvement reports before applying edits. Git history provides the complete change trail. No special diff mechanism needed.
 
 ## Investigation Steps
 

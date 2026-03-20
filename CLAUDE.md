@@ -14,8 +14,6 @@ Given a project description, the Flow Builder:
 
 - `/fb:init [project description]` — Generate a new project-specific workflow from scratch
 - `/fb:add-agent [agent description]` — Add a new agent to an existing workflow
-- `/fb:evaluate [agent or 'all']` — Evaluate agent performance and propose improvements
-- `/fb:compound [context]` — Full compound loop: evaluate, document lessons, apply improvements
 
 ## Key Conventions
 
