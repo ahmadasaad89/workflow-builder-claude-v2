@@ -138,7 +138,9 @@ For in-project output: Append a `## Flow Builder: [Project Name]` section to the
 
 Create four skills for the project's compound engineering loop:
 
-1. **project-plan** — Orchestrates the plan phase with the roster's planning agents
+1. **project-plan** — Orchestrates the plan phase with the roster's planning agents. Must include:
+   - A "Step 0: Review Prior Learnings" that reads CLAUDE.md Patterns and checks docs/solutions/ before planning
+   - A "Conflict Resolution" section: domain expert wins on domain questions, process/UX agent wins on interaction design and workflow
 2. **project-work** — Orchestrates the work phase with development agents
 3. **project-review** — Orchestrates the review phase with review agents
 4. **project-compound** — Captures project knowledge AND improves agent instructions

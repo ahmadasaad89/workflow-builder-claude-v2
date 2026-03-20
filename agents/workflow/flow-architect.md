@@ -145,6 +145,7 @@ Every project flow must include at least:
 - **Quality standards:**
   - [Standard 1]
   - [Standard 2]
+- **Last evaluated:** [YYYY-MM-DD] — See `docs/evaluations/` for reports
 
 [Repeat for each agent]
 

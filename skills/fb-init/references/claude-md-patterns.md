@@ -74,7 +74,7 @@ The CLAUDE.md is the central instruction file that:
 ### Workflow Section
 - Every agent must appear in at least one phase
 - Specify what each agent contributes (not just that they participate)
-- Plan phase: usually domain expert + PM lead
+- Plan phase: usually domain expert + PM lead. Must check CLAUDE.md Patterns and docs/solutions/ before planning. Include conflict resolution: domain expert wins on domain questions, process/UX agent wins on interaction design
 - Work phase: developer lead, domain expert consulted
 - Review phase: QA + domain expert + specialized reviewers
 - Compound phase: PO or equivalent captures project knowledge and evaluates agent performance. The `/project-compound` skill handles both — see `compound-skill-patterns.md` for the generation pattern

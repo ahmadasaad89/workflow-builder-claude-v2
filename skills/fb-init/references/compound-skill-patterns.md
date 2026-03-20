@@ -41,7 +41,14 @@ Gather learnings about the project domain, not about agent quality.
    - Coding patterns worth repeating (e.g., "spaced repetition uses exponential backoff")
    - Architectural decisions made during the cycle
    - Gotchas or edge cases discovered
-3. **Update CLAUDE.md Patterns section** — Add significant patterns:
+3. **Update CLAUDE.md Patterns section** — Add patterns that meet the promotion criteria:
+
+   **Promotion criteria:**
+   - P1 issue that recurred across 2+ cycles → Always promote to CLAUDE.md Patterns
+   - P2 issue that caused rework or agent confusion → Promote
+   - P3 issue or single-occurrence P2 → Document in docs/solutions/ only
+   - If CLAUDE.md Patterns section exceeds 12 entries, audit and consolidate before adding more
+
    ```markdown
    ## Patterns
    - **[Pattern name]**: [One-line description]
