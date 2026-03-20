@@ -35,20 +35,22 @@ Then ask for the target path:
 
 ### Step 2: Interactive Brainstorm
 
-IMPORTANT: This step is a conversation, not a single generation. The brainstorm asks the user questions one at a time using AskUserQuestion and waits for each answer before proceeding.
+IMPORTANT: This is a conversation with the user, NOT a single-shot generation. Every question MUST use the `AskUserQuestion` tool to create a clickable popup with selectable options.
 
-Run the brainstorm directly (do NOT spawn as a background subagent — this requires user interaction):
+Run the brainstorm directly (do NOT spawn as a background subagent — this requires live user interaction):
 
-1. Ask about the project **domain** — one question with multiple choice options derived from the project description
-2. Wait for the answer. Then ask about the **primary goal** — options based on domain
-3. Wait for the answer. Then ask about **target users** — options based on domain + goal
-4. Wait for the answer. Then ask about **technical stack** — suggest appropriate stacks
-5. Wait for the answer. Then ask about **special needs** — domain-specific concerns (multiSelect)
-6. Wait for the answer. Then ask about **team size** — Lean/Standard/Comprehensive
+**Ask these questions in order, one at a time. Each uses AskUserQuestion with `header`, `question`, `options` (2-4 with label + description), and `multiSelect`.**
 
-After all questions are answered, use the answers to design the agent roster following the flow-architect agent's instructions.
+1. **Domain** — Call `AskUserQuestion` with header `"Domain"`, question about project domain, 3 options derived from the project description. Wait for answer.
+2. **Goal** — Call `AskUserQuestion` with header `"Goal"`, question about primary goal, 3 options based on domain answer. Wait for answer.
+3. **Users** — Call `AskUserQuestion` with header `"Users"`, question about target users, 3 options based on domain + goal. Wait for answer.
+4. **Stack** — Call `AskUserQuestion` with header `"Stack"`, question about technical stack, 3 appropriate options. Wait for answer.
+5. **Needs** — Call `AskUserQuestion` with header `"Needs"`, multiSelect: true, 3-4 domain-specific concerns. Wait for answer.
+6. **Team size** — Call `AskUserQuestion` with header `"Team size"`, options: Lean (3-4) / Standard (5-7) / Comprehensive (8+). Wait for answer.
 
-Each question MUST use AskUserQuestion with 2-4 options. Do not batch questions. Do not skip ahead.
+After all 6 answers are collected, design the agent roster and present it as a summary table. Then call `AskUserQuestion` with header `"Roster"` to ask for approval before proceeding.
+
+Do NOT skip questions. Do NOT print questions as plain text — always use the AskUserQuestion tool.
 
 ### Step 3: Review Roster
 

@@ -36,14 +36,21 @@ Determine the output format:
 
 ### Step 2: Clarify the New Role
 
-Use the platform's blocking question tool (AskUserQuestion in Claude Code) to clarify the new agent:
+Ask clarification questions using the `AskUserQuestion` tool — one at a time, with clickable options. Skip questions that are already clear from the description.
 
-1. **Category**: "What category is this agent?" (domain-expert / process / development / review)
-2. **Responsibilities**: "What are its key responsibilities?" (if not clear from description)
-3. **Interactions**: "Which existing agents should it work with?" (show current roster as options)
-4. **Workflow phases**: "Which phases should this agent participate in?" (plan / work / review / compound — multi-select)
+1. **Category** — Call `AskUserQuestion` with header `"Category"`, question: `"What category is this agent?"`, options:
+   - `Domain expert` — Subject matter specialist for the project domain
+   - `Process` — Manages workflow (PM, PO, QA roles)
+   - `Development` — Handles implementation and coding
+   - `Review` — Focuses on quality and correctness
 
-Skip questions that are already clear from the description.
+2. **Interactions** — Call `AskUserQuestion` with header `"Works with"`, multiSelect: true, question: `"Which existing agents should it work with?"`, options derived from the current roster agent names.
+
+3. **Workflow phases** — Call `AskUserQuestion` with header `"Phases"`, multiSelect: true, question: `"Which workflow phases should this agent participate in?"`, options:
+   - `Plan` — Contributes to planning and requirements
+   - `Work` — Participates during implementation
+   - `Review` — Reviews output for quality
+   - `Compound` — Captures learnings and updates
 
 ### Step 3: Generate Agent File
 
