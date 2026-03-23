@@ -87,6 +87,33 @@ assistant: "[Agent response]"
 - Prioritize findings (P1/P2/P3)
 - Output format should be a prioritized findings list
 
+## Agents for Existing Projects
+
+When generating agents for flows that went through the existing project onboarding (codebase audit), include a **Project Context** section after the role description paragraph:
+
+```markdown
+[Role description paragraph]
+
+**Project Context:**
+
+- [3-5 bullet points of codebase-specific knowledge]
+```
+
+This section contains real knowledge extracted from the audit report's Detected Conventions and Accepted Patterns. Examples:
+
+- "State management uses a custom store in `src/store/` — do not introduce Redux or Zustand"
+- "CSS uses utility classes from `src/styles/utils.css` — no CSS-in-JS"
+- "API calls go through `src/api/client.ts` — do not call fetch directly"
+- "The project uses a flat component structure in `src/components/` — preserve this organization"
+
+Rules for Project Context:
+- Keep it concise — 3-5 bullets maximum
+- Reference real file paths from the audit
+- Include both "do this" and "don't do that" guidance
+- Only include conventions the audit actually detected — do not invent
+- Full audit details live in `docs/audits/` — agent instructions should be practical summaries
+- Omit this section entirely for greenfield projects
+
 ## Cross-Reference Rules
 
 - Reference other agents by role name: "Consult the Czech Language Expert"

@@ -9,6 +9,7 @@ agents/
     ├── agent-generator.md      # Writes agent instruction files
     ├── agent-reviewer.md       # Static quality analysis
     ├── dry-run-simulator.md    # Dynamic testing with sample tasks
+    ├── codebase-auditor.md     # Scans existing codebases for structure and issues
     ├── flow-evaluator.md       # Reference: agent performance assessment patterns
     ├── instruction-updater.md  # Reference: instruction change patterns
     └── lessons-documenter.md   # Reference: knowledge capture patterns

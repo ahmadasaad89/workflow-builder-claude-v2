@@ -53,6 +53,9 @@ Gather learnings about the project domain, not about agent quality.
    ## Patterns
    - **[Pattern name]**: [One-line description]
    ```
+   **For flows from existing project onboarding:**
+   The initial audit report at `docs/audits/` provides a baseline. When capturing project knowledge, check if any Known Debt items in CLAUDE.md have been addressed during the work cycle. If so, remove them from Known Debt. If the fix revealed a pattern worth keeping, add it to Patterns.
+
 4. **Document in docs/solutions/** — For non-trivial learnings, create a structured document:
    ```markdown
    ---

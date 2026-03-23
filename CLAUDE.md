@@ -4,15 +4,16 @@ A meta-system for generating project-specific AI workflows with specialized agen
 
 ## What This Plugin Does
 
-Given a project description, the Flow Builder:
+Given a project description (new or existing), the Flow Builder:
 1. Interactively discovers what agents the project needs (domain experts + process roles)
-2. Generates a complete folder structure (standalone plugin or in-project)
-3. Creates agent instruction files for each role
-4. Wires everything into a plan-work-review-compound loop via CLAUDE.md
+2. For existing projects: audits the codebase, triages findings, and fixes issues before generating
+3. Generates a complete folder structure (standalone plugin or in-project)
+4. Creates agent instruction files for each role (grounded in real project context for existing codebases)
+5. Wires everything into a plan-work-review-compound loop via CLAUDE.md
 
 ## Commands
 
-- `/fb:init [project description]` — Generate a new project-specific workflow from scratch
+- `/fb:init [project description]` — Generate a workflow for a new project or existing codebase
 - `/fb:add-agent [agent description]` — Add a new agent to an existing workflow
 - `/fb:check-agents [agent name or 'all']` — Run quality checks on generated agents (static review + dry-run + approval)
 

@@ -84,6 +84,35 @@ The CLAUDE.md is the central instruction file that:
 - Include naming conventions, file organization, testing approach
 - Keep it practical — things agents need to know to write good code
 
+### Accepted Patterns (Existing Projects Only)
+
+For flows generated from existing project onboarding, Conventions may include patterns the user explicitly marked as intentional during the audit:
+
+```markdown
+### Accepted Patterns
+
+- **[Pattern name]**: [Description]. Intentional — preserve this pattern.
+```
+
+These are NOT debt — they are deliberate choices to keep. Agents should respect and preserve them.
+
+### Known Debt Section (Existing Projects Only)
+
+For flows generated from existing project onboarding, include a Known Debt section after Conventions:
+
+```markdown
+## Known Debt
+
+- **[Debt title]**: [One-line description]. Severity: [critical/warning]. [N] files affected. See `docs/audits/[report].md`.
+```
+
+Rules:
+- Only include deferred findings (`status: deferred`), not intentional or fixed
+- Keep entries concise — full details live in the audit report
+- This section shrinks over time as debt is paid off through work cycles
+- The compound loop can move entries to Patterns once fixed, or remove them
+- Omit this section entirely for greenfield projects
+
 ### Patterns Section
 - Start empty or with basic patterns
 - This section grows over time through the compound step (`/project-compound`)

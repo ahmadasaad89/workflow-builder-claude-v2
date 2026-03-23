@@ -56,6 +56,10 @@ This project follows a plan-work-review-compound loop with specialized agents at
 
 {{PROJECT_CONVENTIONS}}
 
+{{ACCEPTED_PATTERNS_SECTION}}
+
+{{KNOWN_DEBT_SECTION}}
+
 ## Patterns
 
 {{PROJECT_PATTERNS}}
@@ -73,6 +77,8 @@ This project follows a plan-work-review-compound loop with specialized agents at
 | `{{AGENT_ROSTER_TABLE}}` | Markdown table of all agents | Table with Name, Role, Category columns |
 | `{{*_PHASE_AGENTS}}` | Agents involved in each phase | `The Project Manager and Czech Language Expert` |
 | `{{PROJECT_CONVENTIONS}}` | Project-specific coding conventions | Naming rules, file organization, etc. |
+| `{{ACCEPTED_PATTERNS_SECTION}}` | Patterns user marked intentional during audit | `### Accepted Patterns` section with entries. **Existing projects only — omit for greenfield.** |
+| `{{KNOWN_DEBT_SECTION}}` | Deferred findings from codebase audit | `## Known Debt` section with entries. **Existing projects only — omit for greenfield.** |
 | `{{PROJECT_PATTERNS}}` | Documented patterns to follow | Error handling, testing, etc. |
 
 ## Rules
