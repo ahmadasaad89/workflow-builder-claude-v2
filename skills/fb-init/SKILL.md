@@ -331,7 +331,21 @@ Create four skills for the project's compound engineering loop:
 3. **project-review** — Orchestrates the review phase with review agents
 4. **project-compound** — Captures project knowledge AND improves agent instructions
 
+**CRITICAL — Skill file structure:** Each skill MUST be a directory containing a `SKILL.md` file, NOT a flat `.md` file. Claude Code only discovers skills at `skills/<name>/SKILL.md`. A flat file like `skills/project-plan.md` will NOT be found.
+
+Correct:
+```
+skills/project-plan/SKILL.md     ✅
+skills/project-work/SKILL.md     ✅
+```
+
+Wrong:
+```
+skills/project-plan.md           ❌ (will not be discovered)
+```
+
 Each skill should:
+- Live at `skills/<skill-name>/SKILL.md` (standalone) or `.claude/skills/<skill-name>/SKILL.md` (in-project)
 - Reference the project's specific agents by role name
 - Follow the skill template from [plugin-structure.md](./references/plugin-structure.md)
 - Include project-specific context and conventions

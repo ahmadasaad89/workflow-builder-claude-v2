@@ -45,7 +45,7 @@ When the user chooses standalone plugin output, create this structure at the tar
 1. `.claude-plugin/plugin.json` — Use the plugin-json template
 2. `CLAUDE.md` — Use the claude-md template
 3. At least one agent in each required category (domain, development, review)
-4. At least the four project phase skills
+4. At least the four project phase skills — **each as a directory with `SKILL.md` inside** (e.g., `skills/project-plan/SKILL.md`). Never create skills as flat `.md` files — they won't be discovered.
 
 ### plugin.json Minimal Structure
 

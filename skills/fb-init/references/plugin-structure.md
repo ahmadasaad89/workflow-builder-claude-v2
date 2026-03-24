@@ -55,14 +55,20 @@ Each agent is a single `.md` file with YAML frontmatter.
 
 ## Skill File Placement
 
-Each skill gets its own directory:
+**CRITICAL:** Each skill MUST be a directory containing a `SKILL.md` file. Claude Code discovers skills by looking for `SKILL.md` inside subdirectories of `skills/`. A flat file like `skills/my-skill.md` will NOT be discovered and the command will fail with "Unknown skill".
 
 ```
 skills/
 ├── skill-name/
-│   ├── SKILL.md           # Entry point (required)
+│   ├── SKILL.md           # Entry point (required) — must be named exactly SKILL.md
 │   └── references/        # Supporting files (optional)
 │       └── reference.md
+```
+
+**Never** create skills as flat files:
+```
+skills/skill-name.md              ❌ NOT discovered
+skills/skill-name/SKILL.md        ✅ Correct
 ```
 
 ## Generated Phase Skills
